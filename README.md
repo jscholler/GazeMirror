@@ -91,6 +91,8 @@ Apple Vision locates facial landmarks. GazeMap combines pupil position and avail
 
 ## Contributing
 
+For security or privacy concerns, follow the [private reporting instructions](SECURITY.md).
+
 [Open an issue](https://github.com/jscholler/GazeMap/issues/new) or send a pull request. For tracking issues, include your macOS version, camera model, display arrangement, and steps to reproduce. A description of what happened is enough. Please keep camera footage and personal calibration data private.
 
 Run the [local checks](CONTRIBUTING.md) before submitting changes.
