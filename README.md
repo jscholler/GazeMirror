@@ -2,6 +2,8 @@
 
 <p align="center">See where you’re looking across multiple Mac displays using your webcam.</p>
 
+<p align="center">Working with <a href="https://openai.com/index/meet-skydive/">OpenAI’s Skydive</a>? Give it a visual cue about which window you mean without having to name it every time.</p>
+
 <p align="center">
   <img src="docs/gazemap.webp" alt="GazeMap showing four displays. The highlighted upper middle display has a gaze dot near its lower-right corner.">
 </p>
@@ -13,6 +15,8 @@
 </p>
 
 GazeMap floats above your windows and mirrors the arrangement in **System Settings → Displays**. The highlighted rectangle shows which display you’re looking at. The dot estimates the region within it. You can shift your attention between screens while leaving the pointer in place.
+
+**Try it with Skydive.** Keep the map visible to Skydive, look at a window, and say “Use the GazeMap dot to find the window I’m looking at and summarize it.” If windows overlap, give Skydive a little more context.
 
 ## Get started
 
