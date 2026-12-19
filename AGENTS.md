@@ -1,6 +1,6 @@
-# GazeMap development rules
+# GazeMirror development rules
 
-## Keep GazeMap 100% local
+## Keep GazeMirror 100% local
 
 Every app feature must work offline on the user's Mac. This applies to new code, dependencies, bundled resources, helpers, tests, and changes to the build and signing configuration.
 
@@ -14,6 +14,6 @@ Every app feature must work offline on the user's Mac. This applies to new code,
 ## Before submitting changes
 
 1. Review changed code, dependencies, resources, and entitlements for direct and indirect network access. If a feature needs connectivity, stop and propose a local design.
-2. Run `./build.sh`, `./scripts/check-local-only.sh`, and `build/GazeMap.app/Contents/MacOS/GazeMap --self-test`. Fix failures at their source. Never weaken the check to admit networking.
+2. Run `./build.sh`, `./scripts/check-local-only.sh`, and `build/GazeMirror.app/Contents/MacOS/GazeMirror --self-test`. Fix failures at their source. Never weaken the check to admit networking.
 3. For changes to capture, inference, storage, or dependencies, verify the affected paths offline and inspect the running app for network activity. State which paths you tested and any limits.
 4. Keep the README and camera permission text accurate. The automated check catches common mistakes and cannot establish the behavior of every framework or future dependency.

@@ -114,7 +114,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate, NS
 
     private func updateMenuIcon() {
         guard let button = statusItem?.button else { return }
-        let label = running ? "GazeMap · Camera on" : "GazeMap · Camera off"
+        let label = running ? "GazeMirror · Camera on" : "GazeMirror · Camera off"
         button.image = NSImage(systemSymbolName: running ? "eye.fill" : "eye.slash",
                                accessibilityDescription: label)
         button.toolTip = label
@@ -138,7 +138,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate, NS
                 enabled: running && !desktop.displays.isEmpty)
         }
         menu.addItem(.separator())
-        add("Quit GazeMap", "power", #selector(quit))
+        add("Quit GazeMirror", "power", #selector(quit))
     }
 
     private var targetPanel: CalibrationPanel?
@@ -163,6 +163,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate, NS
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        importLegacyPreferences()
         camera.onStart = { [weak self] generation, result in self?.cameraStarted(generation, result) }
         camera.onFrame = { [weak self] generation, values in self?.received(generation, values) }
         cameraID = Camera.preferredDevice?.uniqueID
@@ -224,12 +225,17 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate, NS
         panel.hidesOnDeactivate = false
         panel.isMovableByWindowBackground = false
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
-        panel.setFrameAutosaveName("GazeMapOverlay")
-        if !panel.setFrameUsingName("GazeMapOverlay")
-            || !desktop.displays.contains(where: { $0.frame.intersects(panel.frame) }) {
+        // AppKit can remap a saved frame to a different same-sized display.
+        // Prefer its absolute top-left corner while it is still on the desktop.
+        let savedFrame = UserDefaults.standard.string(forKey: "NSWindow Frame GazeMirrorOverlay")
+        panel.setFrameAutosaveName("GazeMirrorOverlay")
+        panel.setContentSize(overlaySize)
+        if let savedFrame, let corner = Self.savedCorner(savedFrame),
+           desktop.displays.contains(where: { $0.frame.contains(CGPoint(x: corner.x, y: corner.y - 1)) }) {
+            panel.setFrameTopLeftPoint(corner)
+        } else {
             placeOverlay(panel)
         }
-        panel.setContentSize(overlaySize)
         if let screen = panel.screen {
             let area = screen.visibleFrame
             panel.setFrameOrigin(CGPoint(
@@ -241,6 +247,13 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate, NS
         }
         overlay = panel
         panel.orderFrontRegardless()
+    }
+
+    static func savedCorner(_ frame: String) -> CGPoint? {
+        let fields = frame.split(separator: " ")
+        guard fields.count >= 4, let x = Double(fields[0]), let y = Double(fields[1]),
+              let height = Double(fields[3]), x.isFinite, (y + height).isFinite else { return nil }
+        return CGPoint(x: x, y: y + height)
     }
 
     private func placeOverlay(_ panel: NSPanel) {
@@ -258,7 +271,7 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate, NS
         status = "Start the MacBook camera to begin."
         if let overlay {
             placeOverlay(overlay)
-            overlay.saveFrame(usingName: "GazeMapOverlay")
+            overlay.saveFrame(usingName: "GazeMirrorOverlay")
         }
     }
 
@@ -295,6 +308,25 @@ final class AppController: NSObject, ObservableObject, NSApplicationDelegate, NS
             running = true
             status = calibrated ? "Finding gaze…" : "Calibrate to map gaze to your displays."
         }
+    }
+
+    // Import only the two preferences used by the previous app. A reset must
+    // never bring back an old calibration on the next launch.
+    private func importLegacyPreferences() {
+        let defaults = UserDefaults.standard
+        let marker = "legacyPreferencesImported"
+        guard !defaults.bool(forKey: marker) else { return }
+        let legacy = defaults.persistentDomain(forName: "com.playground.gazemap")
+        if defaults.object(forKey: "calibration.v1") == nil,
+           let data = legacy?["calibration.v1"] as? Data {
+            defaults.set(data, forKey: "calibration.v1")
+        }
+        let key = "NSWindow Frame GazeMirrorOverlay"
+        if defaults.object(forKey: key) == nil,
+           let frame = legacy?["NSWindow Frame GazeMapOverlay"] as? String {
+            defaults.set(frame, forKey: key)
+        }
+        defaults.set(true, forKey: marker)
     }
 
     private func restoreCalibration() {

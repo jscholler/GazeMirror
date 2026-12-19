@@ -116,7 +116,7 @@ struct OverlayView: View {
         .padding(6)
         .overlay { MapInteraction(controller: controller) }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("GazeMap controls")
+        .accessibilityLabel("GazeMirror controls")
         .accessibilityValue(controller.hint)
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { controller.toggleControls() }
@@ -173,7 +173,7 @@ private struct ControlsView: View {
                     .help("Stop the camera, clear calibration and restore the map position")
                 Spacer()
                 Button("Quit", action: controller.quit)
-                    .help("Quit GazeMap")
+                    .help("Quit GazeMirror")
             }
             .foregroundStyle(.secondary)
             .frame(height: 34)

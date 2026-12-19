@@ -1,6 +1,6 @@
 GazeTracking
 https://github.com/antoinelame/GazeTracking
-GazeMap adapts the dark-region threshold and centroid method from gaze_tracking/pupil.py.
+GazeMirror adapts the dark-region threshold and centroid method from gaze_tracking/pupil.py.
 
 MIT License
 

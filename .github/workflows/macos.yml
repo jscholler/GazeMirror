@@ -21,4 +21,4 @@ jobs:
       - name: Check for network APIs and entitlements
         run: ./scripts/check-local-only.sh
       - name: Run camera-free checks
-        run: build/GazeMap.app/Contents/MacOS/GazeMap --self-test
+        run: build/GazeMirror.app/Contents/MacOS/GazeMirror --self-test

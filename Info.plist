@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleExecutable</key>
-    <string>GazeMap</string>
+    <string>GazeMirror</string>
     <key>CFBundleIdentifier</key>
-    <string>com.playground.gazemap</string>
+    <string>com.playground.gazemirror</string>
     <key>CFBundleName</key>
-    <string>GazeMap</string>
+    <string>GazeMirror</string>
     <key>CFBundleDisplayName</key>
-    <string>GazeMap</string>
+    <string>GazeMirror</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleVersion</key>
@@ -21,7 +21,7 @@
     <key>LSUIElement</key>
     <true/>
     <key>NSCameraUsageDescription</key>
-    <string>GazeMap uses your camera to estimate where you look. It processes frames on this Mac, never saves images or video, and makes no network calls. Calibration settings stay on this Mac.</string>
+    <string>GazeMirror uses your camera to estimate where you look. It processes frames on this Mac, never saves images or video, and makes no network calls. Calibration settings stay on this Mac.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
 </dict>

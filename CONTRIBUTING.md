@@ -1,4 +1,4 @@
-# Contributing to GazeMap
+# Contributing to GazeMirror
 
 Use macOS 14 or later and the Xcode Command Line Tools. Fork the repository, create a branch from `main`, and keep each pull request focused on one change.
 
@@ -9,14 +9,14 @@ Run these commands from the repository root.
 ```sh
 ./build.sh
 ./scripts/check-local-only.sh
-build/GazeMap.app/Contents/MacOS/GazeMap --self-test
+build/GazeMirror.app/Contents/MacOS/GazeMirror --self-test
 ```
 
 The build verifies the ad hoc signature. The [local-only check](scripts/check-local-only.sh) flags common networking APIs and entitlements. Review [the privacy rules](AGENTS.md) before changing the app or its dependencies. The self-test uses synthetic data to check display geometry, calibration validation, model persistence, and prediction bounds. GitHub Actions runs these commands on macOS.
 
 ## Testing with a camera
 
-For changes to tracking or the overlay, launch the app with `open build/GazeMap.app` and exercise the affected controls.
+For changes to tracking or the overlay, launch the app with `open build/GazeMirror.app` and exercise the affected controls.
 
 - Check that the map matches the display arrangement, including any vertical offsets.
 - Calibrate and look at the center and corners of each display. Check that the highlight follows you and clears when you leave the camera view.

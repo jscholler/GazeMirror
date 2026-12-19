@@ -2,11 +2,11 @@ import AVFoundation
 import Vision
 import OSLog
 
-let gazeLog = Logger(subsystem: "com.playground.gazemap", category: "tracking")
+let gazeLog = Logger(subsystem: "com.playground.gazemirror", category: "tracking")
 
 final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
     private let session = AVCaptureSession()
-    private let queue = DispatchQueue(label: "GazeMap.capture", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "GazeMirror.capture", qos: .userInitiated)
     private let request = VNDetectFaceLandmarksRequest()
     private var cameraID: String?
     private var lastFrame = 0.0
@@ -30,7 +30,7 @@ final class Camera: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate {
 
         var message: String {
             switch self {
-            case .permission: "Allow GazeMap in System Settings → Privacy & Security → Camera."
+            case .permission: "Allow GazeMirror in System Settings → Privacy & Security → Camera."
             case .unavailable: "Camera unavailable. Check that the MacBook lid is open."
             }
         }
