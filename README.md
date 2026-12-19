@@ -1,11 +1,13 @@
 <h1 align="center">GazeMap</h1>
 
-<p align="center">See where you’re looking across multiple Mac displays using your webcam.</p>
+<p align="center"><strong>“Which window?” &nbsp; “The one I’m looking at.”</strong></p>
 
-<p align="center">Working with <a href="https://openai.com/index/meet-skydive/">OpenAI’s Skydive</a>? Give it a visual cue about which window you mean without having to name it every time.</p>
+<p align="center">GazeMap uses your Mac’s webcam to show where you’re looking across multiple displays.<br>
+The floating map gives <a href="https://openai.com/index/meet-skydive/">OpenAI’s Skydive</a> a visual cue when you say “this window.”</p>
 
 <p align="center">
-  <img src="docs/gazemap.webp" alt="GazeMap showing four displays. The highlighted upper middle display has a gaze dot near its lower-right corner.">
+  <img src="docs/gazemap-demo.gif" width="520" alt="The gaze dot moves between four displays. Each display lights up as the dot reaches it."><br>
+  <sub>GazeMap on four displays · Simulated gaze path</sub>
 </p>
 
 <p align="center">
@@ -14,9 +16,15 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-66dfbe"></a>
 </p>
 
-GazeMap floats above your windows and mirrors the arrangement in **System Settings → Displays**. The highlighted rectangle shows which display you’re looking at. The dot estimates the region within it. You can shift your attention between screens while leaving the pointer in place.
+<p align="center"><a href="#get-started">Build on macOS</a> · <a href="#controls">Controls</a> · <a href="#privacy-and-tracking">Privacy</a></p>
 
-**Try it with Skydive.** Keep the map visible to Skydive, look at a window, and say “Use the GazeMap dot to find the window I’m looking at and summarize it.” If windows overlap, give Skydive a little more context.
+## Try it with Skydive
+
+Keep the map in view when sharing your screen with Skydive. Look at the window you mean and try this prompt:
+
+> Summarize this window. Use the dot on GazeMap to see where I’m looking.
+
+Your pointer can stay where it is. The dot marks an approximate region, so overlapping windows may need a little more context.
 
 ## Get started
 
@@ -43,6 +51,10 @@ Next time, click **Start eye tracking** to reuse your saved calibration.
 
 ## Controls
 
+<img src="docs/gazemap.webp" alt="GazeMap screenshot with the upper middle display highlighted and a dot near its lower-right corner.">
+
+The map follows **System Settings → Displays**. The highlight identifies the display and the dot shows the estimated gaze position. In this screenshot, the dot is near the bottom right of the upper middle display.
+
 | To… | Use… |
 | --- | --- |
 | Open or close the settings drawer | Click the map |
@@ -59,7 +71,7 @@ Next time, click **Start eye tracking** to reuse your saved calibration.
 
 ## Privacy and tracking
 
-GazeMap processes camera frames on your Mac and discards them. It saves calibration data, the camera identifier, and display layout in macOS preferences. Diagnostic logs record frame counts, detection issues, target progress, and calibration quality. Tracking works offline.
+GazeMap processes camera frames on your Mac and discards them. Anyone who can see the overlay can see your estimated gaze position. It saves calibration data, the camera identifier, and display layout in macOS preferences. Diagnostic logs record frame counts, detection issues, target progress, and calibration quality. Tracking works offline.
 
 Apple Vision locates facial landmarks. GazeMap combines pupil position and available head pose data, then fits a regression model to the calibration targets. It checks predictions against held-out targets before saving the model.
 
