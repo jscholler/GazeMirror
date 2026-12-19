@@ -6,7 +6,7 @@ app="$PWD/build/GazeMap.app"
 resources="$app/Contents/Resources"
 mkdir -p "$app/Contents/MacOS" "$resources"
 cp Info.plist "$app/Contents/Info.plist"
-cp THIRD-PARTY-NOTICES "$resources/"
+cp LICENSE THIRD-PARTY-NOTICES "$resources/"
 arch="$(uname -m)"
 xcrun swiftc -O -target "$arch-apple-macosx14.0" \
     Sources/GazeMap/*.swift -o "$app/Contents/MacOS/GazeMap"
