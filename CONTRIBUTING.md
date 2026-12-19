@@ -8,10 +8,11 @@ Run these commands from the repository root.
 
 ```sh
 ./build.sh
+./scripts/check-local-only.sh
 build/GazeMap.app/Contents/MacOS/GazeMap --self-test
 ```
 
-The build verifies the ad hoc signature. The self-test uses synthetic data to check display geometry, calibration validation, model persistence, and prediction bounds. GitHub Actions runs both commands on macOS.
+The build verifies the ad hoc signature. The [local-only check](scripts/check-local-only.sh) flags common networking APIs and entitlements. Review [the privacy rules](AGENTS.md) before changing the app or its dependencies. The self-test uses synthetic data to check display geometry, calibration validation, model persistence, and prediction bounds. GitHub Actions runs these commands on macOS.
 
 ## Testing with a camera
 

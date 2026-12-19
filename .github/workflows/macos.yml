@@ -18,5 +18,7 @@ jobs:
           persist-credentials: false
       - name: Build and verify the app
         run: ./build.sh
+      - name: Check for network APIs and entitlements
+        run: ./scripts/check-local-only.sh
       - name: Run camera-free checks
         run: build/GazeMap.app/Contents/MacOS/GazeMap --self-test
