@@ -5,6 +5,10 @@
 <p align="center">GazeMap uses your Mac’s webcam to show where you’re looking across multiple displays.<br>
 The floating map gives <a href="https://openai.com/index/meet-skydive/">OpenAI’s Skydive</a> a visual cue when you say “this window.”</p>
 
+<p align="center"><strong>GazeMap processes camera frames entirely on your Mac.</strong><br>
+It makes no network calls and never saves camera images, video, or a history of where you look.<br>
+<a href="#privacy-and-tracking">What gets saved locally?</a></p>
+
 <p align="center">
   <img src="docs/gazemap-demo.gif" width="520" alt="The gaze dot moves between four displays. Each display lights up as the dot reaches it."><br>
   <sub>GazeMap on four displays · Simulated gaze path</sub>
@@ -71,7 +75,17 @@ The map follows **System Settings → Displays**. The highlight identifies the d
 
 ## Privacy and tracking
 
-GazeMap processes camera frames on your Mac and discards them. Anyone who can see the overlay can see your estimated gaze position. It saves calibration data, the camera identifier, and display layout in macOS preferences. Diagnostic logs record frame counts, detection issues, target progress, and calibration quality. Tracking works offline.
+**Camera access.** With your permission, GazeMap reads live video to estimate where you’re looking. It processes each frame in memory and discards it. It never saves photos, video, or a timeline of your gaze. Choose **Stop** to turn off camera capture.
+
+**Network access.** GazeMap makes no network calls. It works offline and sends no camera frames, gaze data, or analytics to OpenAI or anyone else. Skydive can see the map only if the overlay is visible in the screen content you share. Anyone viewing that screen can see the dot too.
+
+**Local storage.** To reuse your setup, GazeMap saves a calibration model, including numeric eye and head measurements from the calibration targets, along with the camera identifier, display layout, and overlay position in macOS preferences. **Reset everything** deletes the saved calibration and restores the default overlay position.
+
+**Diagnostics.** GazeMap writes frame counts, detection issues, calibration progress, and accuracy estimates to the macOS system log. These entries contain no images or live gaze coordinates. Resetting calibration leaves existing system logs in place.
+
+You can inspect the [camera processing](Sources/GazeMap/Camera.swift), [calibration model](Sources/GazeMap/GazeModel.swift), and [local storage and reset logic](Sources/GazeMap/AppController.swift).
+
+## How tracking works
 
 Apple Vision locates facial landmarks. GazeMap combines pupil position and available head pose data, then fits a regression model to the calibration targets. It checks predictions against held-out targets before saving the model.
 

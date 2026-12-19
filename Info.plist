@@ -21,7 +21,7 @@
     <key>LSUIElement</key>
     <true/>
     <key>NSCameraUsageDescription</key>
-    <string>GazeMap uses your camera to estimate which display region you are looking at. Video stays on this Mac.</string>
+    <string>GazeMap uses your camera to estimate where you look. It processes frames on this Mac, never saves images or video, and makes no network calls. Calibration settings stay on this Mac.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
 </dict>
